@@ -43,6 +43,7 @@ processing tasks.
 - Prefer explicit parameter names in function calls
 
 ``` r
+
 # ✅ Correct
 result <- my_function(data = mtcars, n = 5)
 
@@ -60,6 +61,7 @@ result = my_function(mtcars, 5)
 - Document edge cases
 
 ``` r
+
 #' @title Example function
 #' @param x numeric vector
 #' @return numeric vector
@@ -80,6 +82,7 @@ my_function <- function(x) {
 - Name test files `test-<function-name>.R`
 
 ``` r
+
 test_that("my_function handles NA", {
   expect_identical(my_function(NA_real_), NA_real_)
 })

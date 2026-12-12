@@ -44,6 +44,7 @@ See examples for a demonstration.
 ## Examples
 
 ``` r
+
 # cross_df_safe automatically
 # "protects" non-list list elements
 to_cross_list <- list(

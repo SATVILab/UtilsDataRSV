@@ -20,6 +20,7 @@ You can install UtilsDataRSV from
 [GitHub](https://github.com/SATVILab/UtilsDataRSV) with:
 
 ``` r
+
 if (!require("remotes", quietly = TRUE)) install.packages("remotes")
 remotes::install_github("SATVILab/UtilsDataRSV")
 ```
@@ -27,6 +28,7 @@ remotes::install_github("SATVILab/UtilsDataRSV")
 ## Examples
 
 ``` r
+
 library(UtilsDataRSV)
 ```
 
@@ -37,6 +39,7 @@ displays a random sample of unique entries for each column in a
 dataframe, useful for quickly understanding data structure and content.
 
 ``` r
+
 data("mtcars")
 view_cols(mtcars)
 #> [1] "mpg"
@@ -83,6 +86,7 @@ and
 [`dplyr::slice()`](https://dplyr.tidyverse.org/reference/slice.html).
 
 ``` r
+
 data("cars")
 cars[, "grp"] <- rep(letters[1:5], each = 10)
 view_slice(cars, group = "grp", n_slice = 2)
@@ -109,6 +113,7 @@ fixes errors when Excel exports numbers using comma as the decimal
 separator but R expects a period.
 
 ``` r
+
 # vector of data (as if from Excel)
 x <- c("1,32", "1", "0,23", "3,23E-2", NA)
 x_corrected <- convert_character_to_number_correctly(x = x)
