@@ -9,3 +9,4 @@
 ^pkgdown$
 ^AGENTS\.md$
 ^\.agents$
+^\.devcontainer$

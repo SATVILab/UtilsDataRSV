@@ -88,7 +88,16 @@
 cross_df_safe <- function(.l, .filter = NULL) {
   cols_to_protect_vec <- get_cols_to_protect(.l)
 
-  cross_list <- purrr::cross(.l, .filter)
+  if (!length(.l) || any(lengths(.l) == 0L)) return(tibble::tibble())
+  # Cross indices so list entries stay intact and the first input varies fastest.
+  indices <- expand.grid(lapply(.l, seq_along), KEEP.OUT.ATTRS = FALSE)
+  cross_list <- lapply(seq_len(nrow(indices)), function(i) {
+    Map(`[[`, .l, indices[i, ])
+  })
+  if (!is.null(.filter)) {
+    exclude <- purrr::as_mapper(.filter)
+    cross_list <- purrr::discard(cross_list, function(row) do.call(exclude, unname(row)))
+  }
 
   cross_df <- cross_list %>%
     purrr::map_df(.convert_to_tibble_row_one,
