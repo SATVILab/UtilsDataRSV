@@ -8,11 +8,11 @@
 ## Citation
 
 Rodo M (2026). *UtilsDataRSV: Facilitate data processing*. R package
-version 0.1.0.
+version 0.1.1.
 
     @Manual{,
       title = {UtilsDataRSV: Facilitate data processing},
       author = {Miguel J. Rodo},
       year = {2026},
-      note = {R package version 0.1.0},
+      note = {R package version 0.1.1},
     }

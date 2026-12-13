@@ -137,3 +137,10 @@ tibble::tibble(original = x, corrected = x_corrected)
 - [`filter_based_on_mean_grp_value()`](https://satvilab.github.io/UtilsDataRSV/reference/filter_based_on_mean_grp_value.md):
   Filter data to keep only groups with the smallest or largest mean
   value
+
+## Development
+
+Open the repository in a devcontainer using
+`ghcr.io/miguelrodo/devcontainers-main:v1.18.0`. Run
+`pak::local_install_deps(dependencies = NA)` for required packages.
+Install optional analysis and test dependencies separately.
