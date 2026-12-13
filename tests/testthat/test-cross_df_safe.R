@@ -80,3 +80,9 @@ expect_identical(
   cross_df_sf$V2[[1]],
   c("a" = "c")
 )
+
+test_that("cross filters exclude matches in first-input-fastest order", {
+  x <- cross_df_safe(list(a = 1:2, b = 1:2), function(x, y) x == y)
+  expect_identical(x, tibble::tibble(a = 2:1, b = 1:2))
+  expect_equal(nrow(cross_df_safe(list(a = integer(), b = 1:2))), 0)
+})
